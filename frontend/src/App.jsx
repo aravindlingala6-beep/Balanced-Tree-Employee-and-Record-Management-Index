@@ -17,15 +17,6 @@ import LoginPage from './pages/LoginPage.jsx';
 
 const AUTH_STORAGE_KEY = 'treeindex-auth-user';
 
-function loadStoredUser() {
-  try {
-    const raw = localStorage.getItem(AUTH_STORAGE_KEY) || sessionStorage.getItem(AUTH_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
 function formatTimeNow() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
@@ -43,7 +34,7 @@ export default function App() {
   ]);
   const [loadingDash, setLoadingDash] = useState(false);
   const [toasts, setToasts] = useState([]);
-  const [user, setUser] = useState(loadStoredUser);
+  const [user, setUser] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     try {
       return localStorage.getItem('treeindex-theme') === 'dark';
