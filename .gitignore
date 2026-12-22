@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+backend/bin/
+*.exe
+*.o
+*.obj
+*.out
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Separate nested folder
+Balanced-Tree-Employee-Management/
